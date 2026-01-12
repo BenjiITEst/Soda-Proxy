@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aura Proxy | Private Browsing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:wght@700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="bg-blobs"></div>
+    
+    <div id="loader">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- Shortcut Modal -->
+    <div class="settings-overlay" id="shortcut-modal-overlay">
+      <div class="settings-modal">
+        <div class="settings-header">
+          <h2 id="shortcut-modal-title">Nuevo Shortcut</h2>
+          <button class="close-settings" id="close-shortcut-modal">&times;</button>
+        </div>
+
+        <div class="settings-group">
+          <label>Nombre</label>
+          <input type="text" class="settings-select" id="shortcut-name-input" placeholder="Ej: YouTube">
+        </div>
+        
+        <div class="settings-group">
+          <label>URL del Sitio</label>
+          <input type="text" class="settings-select" id="shortcut-url-input" placeholder="Ej: https://youtube.com">
+        </div>
+
+        <div class="settings-group">
+          <label>URL de Imagen/Icono (Opcional)</label>
+          <input type="text" class="settings-select" id="shortcut-img-input" placeholder="https://ejemplo.com/icono.png">
+        </div>
+
+        <div class="modal-actions" style="display: flex; gap: 1rem; margin-top: 2rem;">
+          <button class="settings-mini-btn" id="save-shortcut-btn" style="flex: 1; padding: 1rem; font-size: 1rem; background: var(--accent-color); border: none;">Guardar</button>
+          <button class="settings-mini-btn danger" id="delete-shortcut-btn" style="flex: 1; padding: 1rem; font-size: 1rem; display: none;">Eliminar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Button -->
+    <div class="settings-btn" id="open-settings" title="Configuración" style="position: fixed; bottom: 2rem; right: 2rem; z-index: 1000;">⚙</div>
+
+    <!-- Settings Modal -->
+    <div class="settings-overlay" id="settings-overlay">
+      <div class="settings-modal">
+        <div class="settings-header">
+          <h2>Configuración</h2>
+          <button class="close-settings" id="close-settings">&times;</button>
+        </div>
+
+        <div class="settings-group">
+          <label>Motor de Búsqueda</label>
+          <select class="settings-select" id="search-engine-select">
+            <option value="https://duckduckgo.com/?q=">DuckDuckGo (Privado)</option>
+            <option value="https://www.google.com/search?q=">Google</option>
+            <option value="https://www.bing.com/search?q=">Microsoft Bing</option>
+            <option value="https://www.perplexity.ai/search?q=">Perplexity AI</option>
+            <option value="https://www.qwant.com/?q=">Qwant</option>
+          </select>
+        </div>
+
+        <div class="settings-group" style="margin-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem;">
+          <h3 style="font-size: 1rem; margin-bottom: 0.5rem;">Diagnóstico</h3>
+          <button id="btn-fix-proxy" style="background: #ef4444; width: 100%; padding: 0.8rem; border: none; border-radius: 8px; color: white; cursor: pointer; font-weight: bold; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+              <i class="fa-solid fa-screwdriver-wrench"></i> Reparar Conexión (Reset)
+          </button>
+          <p style="font-size: 0.75rem; opacity: 0.6; margin-top: 0.5rem; text-align: center;">Úsalo si los juegos no cargan.</p>
+        </div>
+      </div>
+    </div>
+
+    <section id="hero">
+      <h1 id="home-title">Aura.</h1>
+      
+      <div class="search-container">
+        <input
+          type="text"
+          id="input-url"
+          placeholder="Escribe una URL o busca en la red..."
+          autofocus
+        />
+      </div>
+
+      <div class="shortcuts-grid" id="shortcuts-grid">
+        <!-- Shortcuts Injected Here -->
+        <div class="add-shortcut-btn" id="add-shortcut">
+          <div class="shortcut-icon">+</div>
+          <span class="shortcut-name">Nuevo</span>
+        </div>
+      </div>
+
+      <div class="features">
+        <div class="feature-item">
+          <i class="fas fa-shield-halved"></i>
+          <span>Privado</span>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-bolt"></i>
+          <span>Rápido</span>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-infinity"></i>
+          <span>Libre</span>
+        </div>
+      </div>
+    </section>
+
+    <div id="browser-ui">
+      <nav class="navbar">
+        <div class="nav-controls">
+          <button class="nav-btn" id="btn-back"><i class="fas fa-chevron-left"></i></button>
+          <button class="nav-btn" id="btn-home"><i class="fas fa-house"></i></button>
+          <button class="nav-btn" id="btn-reload"><i class="fas fa-rotate-right"></i></button>
+        </div>
+        <div class="nav-address-bar">
+          <input type="text" id="active-url" spellcheck="false" />
+        </div>
+        <div class="ip-status" id="ip-status-badge">
+          <div class="ip-status-dot"></div>
+          <span id="ip-text">Protegiendo...</span>
+        </div>
+      </nav>
+
+      <div class="tabs-bar" id="tabs-bar">
+        <button id="btn-new-tab"><i class="fas fa-plus"></i></button>
+      </div>
+
+      <div id="view-container"></div>
+    </div>
+
+    <footer id="footer">
+      &copy; 2026 Aura Proxy. Built for complete digital freedom.
+    </footer>
+
+    <!-- Service Worker and Proxy Bundles -->
+    <script src="/baremux/index.js"></script>
+    <script src="/uv/uv.bundle.js"></script>
+    <script src="/uv/uv.config.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

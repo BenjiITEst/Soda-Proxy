@@ -1,0 +1,312 @@
+:root {
+  --bg-color: #050505;
+  --accent-color: #ff3e00;
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.6);
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-blur: 15px;
+  --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --radius-main: 20px;
+  --radius-round: 50px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: "Outfit", sans-serif;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+}
+
+.bg-blobs {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background-image: radial-gradient(
+      circle at 20% 20%,
+      rgba(255, 62, 0, 0.05) 0%,
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(255, 62, 0, 0.05) 0%,
+      transparent 40%
+    );
+  pointer-events: none;
+}
+
+/* Hero Section */
+#hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  z-index: 10;
+}
+
+#hero.hidden {
+  opacity: 0;
+  transform: translateY(-20px);
+  pointer-events: none;
+  position: absolute;
+}
+
+h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 5rem;
+  font-weight: 800;
+  margin-bottom: 2rem;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #fff 0%, #aaa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.search-container {
+  width: 100%;
+  max-width: 700px;
+  position: relative;
+  margin-bottom: 4rem;
+}
+
+#input-url {
+  width: 100%;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur));
+  padding: 1.25rem 2rem;
+  font-size: 1.15rem;
+  color: white;
+  border-radius: var(--radius-round);
+  outline: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow);
+}
+
+#input-url:focus {
+  border-color: var(--accent-color);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+/* Shortcuts Grid */
+.shortcuts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 600px;
+}
+
+.shortcut-item, .add-shortcut-btn {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  user-select: none;
+  overflow: hidden;
+}
+
+.shortcut-item:hover, .add-shortcut-btn:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-color);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.shortcut-item.dragging {
+  opacity: 0.5;
+  transform: scale(0.95);
+  border-style: dashed;
+}
+
+.shortcut-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.5rem;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center;
+}
+
+.shortcut-name {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  pointer-events: none;
+  font-weight: 600;
+  text-align: center;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shortcut-more {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s;
+  color: var(--text-secondary);
+  border-radius: 50%;
+  background: rgba(0,0,0,0.5);
+  z-index: 10;
+}
+
+.shortcut-item:hover .shortcut-more {
+  opacity: 1;
+}
+
+.shortcut-more:hover {
+  background: var(--accent-color);
+  color: white;
+}
+
+/* Modal Specifics */
+.settings-mini-btn {
+  cursor: pointer;
+  color: white;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.settings-mini-btn.danger {
+  background: rgba(255, 59, 48, 0.2);
+  color: #ff3b30;
+  border: 1px solid rgba(255, 59, 48, 0.5);
+}
+
+.settings-mini-btn.danger:hover {
+  background: #ff3b30;
+  color: white;
+}
+
+/* Browser UI Components */
+#browser-ui {
+  display: none;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+#browser-ui.active { display: flex; }
+
+.navbar {
+  padding: 0.75rem 1.5rem;
+  background: rgba(10, 10, 10, 0.95);
+  border-bottom: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav-controls { display: flex; gap: 0.5rem; }
+
+.nav-btn {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: white;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+}
+
+.nav-address-bar { flex: 1; }
+#active-url {
+  width: 100%; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border);
+  padding: 0.5rem 1.25rem; border-radius: 30px; color: white; outline: none;
+}
+
+.ip-status {
+  display: flex; align-items: center; gap: 0.5rem;
+  background: rgba(255,62,0,0.05); padding: 0.4rem 0.8rem; border-radius: 20px;
+  font-size: 0.7rem; color: var(--accent-color); border: 1px solid rgba(255,62,0,0.2);
+}
+
+.ip-status.protected { color: #00ff64; border-color: rgba(0,255,100,0.2); background: rgba(0,255,100,0.05); }
+
+.ip-status-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+/* Tabs */
+.tabs-bar {
+  display: none; background: #080808; padding: 0.5rem 1rem 0 1rem; gap: 0.5rem;
+  border-bottom: 1px solid var(--glass-border);
+}
+.tabs-bar.active { display: flex; }
+.tab {
+  background: rgba(255,255,255,0.03); padding: 0.5rem 1rem; border-radius: 8px 8px 0 0;
+  color: var(--text-secondary); font-size: 0.8rem; cursor: pointer; display: flex;
+  align-items: center; gap: 0.75rem; border: 1px solid var(--glass-border); border-bottom: none;
+}
+.tab.active { background: var(--bg-color); color: white; border-color: var(--accent-color); }
+
+/* Settings */
+.settings-btn {
+  width: 50px; height: 50px; background: #111; border: 1px solid var(--glass-border);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; cursor: pointer;
+}
+
+.settings-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.9); display: none; justify-content: center; align-items: center; z-index: 5000;
+}
+.settings-overlay.active { display: flex; }
+.settings-modal { background: #0a0a0a; border: 1px solid var(--glass-border); width: 100%; max-width: 400px; border-radius: 24px; padding: 2.5rem; }
+
+.settings-header { display: flex; justify-content: space-between; margin-bottom: 2rem; }
+.settings-group { margin-bottom: 1.5rem; }
+.settings-group label { display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.75rem; text-transform: uppercase; }
+.settings-select { width: 100%; background: #151515; border: 1px solid var(--glass-border); padding: 0.8rem; border-radius: 12px; color: white; }
+
+#view-container { flex: 1; background: white; }
+.tab-view { display: none; width: 100%; height: 100%; }
+.tab-view.active { display: block; }
+iframe { width: 100%; height: 100%; border: none; }
+
+#loader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 9999; display: none; align-items: center; justify-content: center; }
+.spinner { width: 40px; height: 40px; border: 3px solid rgba(255,255,255,0.1); border-top-color: var(--accent-color); border-radius: 50%; animation: spin 1s infinite linear; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.features { display: flex; gap: 2rem; margin-top: 4rem; }
+.feature-item { display: flex; align-items: center; gap: 0.75rem; color: var(--text-secondary); font-size: 0.9rem; }
+.feature-item i { color: var(--accent-color); }
+
+footer { padding: 2.5rem; color: var(--text-secondary); text-align: center; font-size: 0.75rem; }
